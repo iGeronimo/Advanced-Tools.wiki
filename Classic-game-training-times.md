@@ -16,8 +16,13 @@ The program can be considered successful once it can consistently perform its gi
 With the use of Ml-Agents we immediately encounter 2 issues compared to the previously given example. We do not yet have any data of playing the game and neither do we have a way of saying what "correct" bahaviour looks like. Ml-Agents solves this providing itself with data through playing noumerous times with seemingly random inputs. Within the code of the agent you can then provide rewards and penalties based on the outcome of the random results. You can, for instance, give it a score of -100 when it runs into the wall but reward it on the other hand with 100 points if it makes it past an obstacle. It will then take these points as a scale of how well it did compared to the rest of the attempts and store it in its dataset. Slowly but surely it will figure out what combination of inputs will perform better results than others. But how does it figure this out and adjust to it?
 
 ### PPO
+PPO or Proximal policy optimization works through making very small changes based on the previous behaviour. When the agent finds a behaviour which led to a large improvement it will retrain how much it learns from this. Restricting how much the agent can improve with every attempt makes for a slower learning process but keeping the improvement steps small makes the learning process less risky. When making large steps during training the chance that together with the improvent a form of behaviour is added to the agent that will hinder its learning process resulting in sometimes not even making it to a successfull end result. The constraint of the impact of the previous behaviour for every attempt also makes it possible to use a different algorithm which increases the speed by a lot. This makes PPO a current (relatively) fast and reliable choice for machine learning.
 
+# Analysis 1
+### Data visualisation
+Ml-Agents uses tensorflow to display the data is has gathered into a chart. This data is however purely shown as steps(given inputs) and the reward value it has received. When reading this I would have to give extra context for each graph and game since you can't tell immediately what the numbers mean. Because of this reason I choice for the option of creating Excel sheets out of data of my choosing through a script in the unity project.
 
+### T-rex runner
 
 
 # Sources
