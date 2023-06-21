@@ -31,11 +31,29 @@ To begin, the agent is are of it's own position and if it's crouching or not. Th
 <img width="722" alt="DinoAgent" src="https://github.com/iGeronimo/Advanced-Tools/assets/65030717/ca98ad13-c726-4ea0-bd5a-bfce4c0454ee">
 
 For this first run it is rewarded for making it past an obstacle with 100 points and when it hits an obstacle will receive a penalty of -100 points.
-The agent can both crouch and jump. The obstacles it can encounter are a low block for which it needs to jump, a middle block for which it can both duck and jump and a high block for which it needs to make sure not to jump.
+The agent can both crouch and jump. The obstacles it can encounter are a low block for which it needs to jump, a middle block for which it can both duck and jump and a high block for which it needs to make sure not to jump. As of now there is no increasing of difficulty as the run goes on.
 
 These are the results of the run:
 
+### Flappy bird
+Just as the agent in T-rex runner the agent in flappy bird is aware of it's own position and has a 3dSensor which will give it information on where the checkpoint is in the pipe and where the pipe itself is. The pipes spawn with a random checkpoint size and position. As of now there is no increasing of difficulty as the run goes on.
 
+//Image
+
+For the first run the agent is rewarded for every checkpoint it makes it through and is penalized for hitting the roof/floor and pipes. The penalty to hit the roof and the floor is higher than the penalty for hitting the pipes to encourage it to make it to the pipes during its first moments of training.
+The checkpoint reward is 100 points and the penalty for the floor and roof is -500. The penalty for the pipes is only -100 to indicate that hitting the pipes is better than hitting the top or bottom of the environment.
+
+These are the results of the run:
+
+### Snake game
+The snake agent has several other obsvervations that it keeps track of. It is aware of the position of the food in its environment, it's own position, what direction it is heading towards, what it's own body length is, what time it last moved and how long it takes for a new move to happen. With snake being game in which you need to keep track of more factors, it will require more variables to keep track of to ensure the agent can create a better image of what is going on during it's training. It also uses a 3dSensor to see in 360 degrees around itself and be aware of it's own body parts in its close proximity.
+
+//Image
+
+The snake agent is rewarded for getting the food and will be penalized the same negative amount for hitting the wall or it's own body.
+This reward will be 1000 and the penalty is -1000.
+
+These are the results of the run:
 
 
 # Sources
