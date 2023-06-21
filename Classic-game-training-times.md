@@ -22,7 +22,20 @@ PPO or Proximal policy optimization works through making very small changes base
 ### Data visualisation
 Ml-Agents uses tensorflow to display the data is has gathered into a chart. This data is however purely shown as steps(given inputs) and the reward value it has received. When reading this I would have to give extra context for each graph and game since you can't tell immediately what the numbers mean. Because of this reason I choice for the option of creating Excel sheets out of data of my choosing through a script in the unity project.
 
+### Shared parameters
+There are a couple of parameters that will stay consistent throughout all of the games to ensure we have similarities despite them being different games. The agents get their inputs through a script called "Decision requester". You can specify how many it will push per second by adjusting the Decision period which is how many "academy steps" the script will wait before inputting another action. Academy steps run at the same speed as fixedupdate() frames. Another similarity for the agents is the behavior parameters. A .yaml file will give all the parameters to the agent. It will control different variables like how much every generation will differ from the one before and how much a good or bad previous generation will influence the next. One big one is also the max amount of steps the agent will run. This will be set for all of them at 5 million and for all of them I will be running 36 prefabs of the same agent to speed up the learning process. (I might change the 36 prefabs later on for the 3rd batch of tests but for now I will maintain this number to better determine what change in parameters gave a better or worse outcome).
+
 ### T-rex runner
+To begin, the agent is are of it's own position and if it's crouching or not. This way it can tell how high it is during a jump and if it is in a crouched position or not. Other than this it is also paired with a 3dSensor which came with the MLAgents toolkit. It sends out rays which check for hitboxes and uses whatever it hits as observations to adjust it's decision making.
+
+<img width="722" alt="DinoAgent" src="https://github.com/iGeronimo/Advanced-Tools/assets/65030717/ca98ad13-c726-4ea0-bd5a-bfce4c0454ee">
+
+For this first run it is rewarded for making it past an obstacle with 100 points and when it hits an obstacle will receive a penalty of -100 points.
+The agent can both crouch and jump. The obstacles it can encounter are a low block for which it needs to jump, a middle block for which it can both duck and jump and a high block for which it needs to make sure not to jump.
+
+These are the results of the run:
+
+
 
 
 # Sources
