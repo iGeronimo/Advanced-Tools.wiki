@@ -89,8 +89,10 @@ To get to what I mentioned in the introduction of analysis 2, there is something
 
 These are the results of the run:
 
-<img width="912" alt="FlappyBirdScoreChart" src="https://github.com/iGeronimo/Advanced-Tools/assets/65030717/a2ed1d37-53f2-4eac-be03-0e1819adb7a1">
-<img width="913" alt="FlappyBirdRewardScoreChart" src="https://github.com/iGeronimo/Advanced-Tools/assets/65030717/5876f21b-b585-4d92-9254-3b182536993a">
+<img width="1007" alt="FlappyBirdScoreChart2" src="https://github.com/iGeronimo/Advanced-Tools/assets/65030717/7b3ae608-f6d6-41d6-bf91-6959c8990568">
+<img width="1007" alt="FlappyBirdRewardScore2" src="https://github.com/iGeronimo/Advanced-Tools/assets/65030717/f0182944-5076-40b0-bb00-da388c800d1a">
+
+The results don't really indicate a big improvement. The agent learns pretty fast on it's own that staying alive is a more worthwhile behavior rather than immediately hitting the top or bottom boundary. Adding the staying alive bonus didn't really up the score average and even though it got a better highscore, it didn't show any improvements in its speed of learning at the start which is what I was looking for.
 
 ### Snake
 For the second round of the snake game I added a penalty of -1 for every move it made. This achieves two behaviors that are good for the snake. First, it will make it that it can't just stay in the middle anymore and avoid dying. Second, to get the highest reward score it will try to minimize the amount of moves it takes to get to the next piece of food.
@@ -100,7 +102,36 @@ These are the results of the run:
 <img width="1010" alt="SnakeScoreChart" src="https://github.com/iGeronimo/Advanced-Tools/assets/65030717/ec1e5265-6641-42d7-b33f-6078781f6126">
 <img width="1007" alt="SnakeRewardScoreChart" src="https://github.com/iGeronimo/Advanced-Tools/assets/65030717/e505b3a1-5df3-4b8b-880d-0704e0ae63f1">
 
-As you can see there was actual progress made this time but it seems to be hitting a plateau at the start of the 60's. This, I assume, has to do with a lack of information about all of his body parts. With how you can add observations to the script it is difficult to add information about all of the body parts. I will attempt to make a solution for this in the 3rd analysis. Also just as with the flappy bird, there seem to be still a huge amount of agents that never get a point or die very early on. For the last generation I will try to find another solution for this.
+As you can see there was actual progress made this time but it seems to be hitting a plateau at the start of the 60's. This, I assume, has to do with a lack of information about all of his body parts. With how you can add observations to the script it is difficult to add information about all of the body parts. I will attempt to make a solution for this in the 3rd analysis. Also just as with the flappy bird, there seem to be still a huge amount of agents that never get a point or die very early on. For the last generation I will try to find another solution for this. Also note that despite there being a penalty for moves, the average of the reward points is keeping up with the average of the highscore. This does mean that towards the end, although the highscores weren't getting as much higher we did up finding more consistency.
+
+# Analysis 3
+### T-Rex runner
+I've not done a 3rd set of training for the T-rex runner since I already reached the point where the agent wasn't dying anymore and reached over thousands of points.
+
+### Flappy bird
+With the factors showing that it was still dying a lot at lower scores I tried to give the agent more information and a slightly easier difficulty with the pipes. I've added an additional 2 sensors directions to up its data intake. Other than that I've also made the checkpoint a non raycast target, this way it can look through the checkpoint earlier to have information on the next pipes earlier. This however can also lead to a later realisation on how to dodge the pipes because it won't have the direct indication of CHECKPOINT == GOOD.
+
+These are results of the run:
+
+<img width="1010" alt="FlappyBirdSmartScoreChart" src="https://github.com/iGeronimo/Advanced-Tools/assets/65030717/ae13bb19-0a5b-4370-a490-f60feb340fc6">
+<img width="1010" alt="FlappyBirdSmartRewardScore" src="https://github.com/iGeronimo/Advanced-Tools/assets/65030717/5aafeb84-6713-4b9a-84d3-9649325a98b5">
+
+The changes in parameters didn't benefit the outcome. The average has gone down and so has the highscore. This most likely has to do with the fact that it will take the agent longer to learn about how to identifiy where the checkpoint is and how to maneuvre through it. To really find out if this method can yield a higher average I would have to run the training for a total of 50 million steps instead of 5 million. This however would take about 10 hours and do not have the time to complete a training of this length without it interfering with my other work.
+
+### Snake
+For snake I did one more training in which I gave it higher penalties based on how far away it died from the food. This is a penalty it receives on top of the already existing penalty and is only applied when hitting a wall. By only making it trigger by hitting a wall it should learn to always be moving towards the target at earlier stages and doensn't change anything once it gets to the point of dying by hitting it's own body. 
+
+These are the results of the run:
+
+<img width="1008" alt="SnakeSmartScoreChart" src="https://github.com/iGeronimo/Advanced-Tools/assets/65030717/d74f02e4-66a7-4c1e-8cb6-f1c93ce4c699">
+<img width="1007" alt="SnakeSmartRewardScore" src="https://github.com/iGeronimo/Advanced-Tools/assets/65030717/4940e811-fb66-4b4b-bcb6-3a8f6a4ada49">
+
+Based on the score chart we can see that despite reaching a better highscore it got a lower average. I lowered the penalty by a factor of 10 and only realised afterwards but in the end that shouldn't change as much of the outcome since I did this for all the penalty and reward factors. You can see however that it reached the 1000 reward score a lot faster than its predecessor. This does show a form on success on the added penalty.
+
+As a potential 4th version of the snake game I wanted to rewrite the agents to work on a 25x25 table which I then give a number on the basis of what is in it. 0 for nothing, 1 for a body part, 2 for the head and 3 for the food. This way I would be able to get rid of the sensors the agent has and give it full awareness of the board at all times. This approach would (I think) result in better highscores as the agent would be able to figure out at some point how not to corner itself in it's own body. For now however I sadly don't have to the time but I might visit at a later point during the summer or next year to try this approach.
+
+# Conclusion
+Machine learning is difficult. Through several parameters you can indeed speed up the training times of your agents but it won't always be clear what parameters are ideal for any situation. Having a good basic understanding of what counts as success in a game doesn't always conclude in a good ai. During version 2 of the snake agent I first added points for every moment it was alive but resulted in an even stronger desire to stay in the middle and just not die. Giving it a penalty based on every moment it was alive resulted during one training in it hitting the wall as fast as possible to minimize the penalty points it would get. Finally in version 3 it stopped having these issues by making the penalty bound to the distance from the food. There is not a single set of questions that one can ask for the best parameters. Understand the behavior you're trying to create and still expect to have trial and error to be part of the process.
 
 # Sources
 * Bascoul. (2019, Feb 1 (last update)). Ml-Agents/docs/Training-ML-Agents.md at master · bascoul/Ml-Agents. GitHub. https://github.com/bascoul/Ml-Agents/blob/master/docs/Training-ML-Agents.md
