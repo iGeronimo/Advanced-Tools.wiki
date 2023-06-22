@@ -35,26 +35,72 @@ The agent can both crouch and jump. The obstacles it can encounter are a low blo
 
 These are the results of the run:
 
+<img width="823" alt="DumbDinoAgentScoreChart" src="https://github.com/iGeronimo/Advanced-Tools/assets/65030717/77782aa5-c7df-473a-8121-8ce3420eb8ef">
+<img width="823" alt="DumbDinoAgentRewardScoreChart" src="https://github.com/iGeronimo/Advanced-Tools/assets/65030717/53446381-bdb7-4d1c-b146-c8df34ed6b80">
+
+The scores for the score and reward score are in this instance pretty much the same as the agent gets a point when passing an obstacle and then also is rewarded with a +100 reward score for making it past said obstacle. It is also good to note that during the start there are a lot more attempts noted down due to the fact that it is still dying incredibly fast. The longer the agent is training and the better it gets the more time will be between each attempt.
+
 ### Flappy bird
 Just as the agent in T-rex runner the agent in flappy bird is aware of it's own position and has a 3dSensor which will give it information on where the checkpoint is in the pipe and where the pipe itself is. The pipes spawn with a random checkpoint size and position. As of now there is no increasing of difficulty as the run goes on.
 
-//Image
+<img width="754" alt="BirdAgent" src="https://github.com/iGeronimo/Advanced-Tools/assets/65030717/39d9c682-dfb1-45c2-99d5-15baafba7727">
 
 For the first run the agent is rewarded for every checkpoint it makes it through and is penalized for hitting the roof/floor and pipes. The penalty to hit the roof and the floor is higher than the penalty for hitting the pipes to encourage it to make it to the pipes during its first moments of training.
 The checkpoint reward is 100 points and the penalty for the floor and roof is -500. The penalty for the pipes is only -100 to indicate that hitting the pipes is better than hitting the top or bottom of the environment.
 
 These are the results of the run:
 
+<img width="1009" alt="FlappyBirdDumbScoreChart" src="https://github.com/iGeronimo/Advanced-Tools/assets/65030717/f1755fcd-729b-45b2-bebe-054e414fafee">
+<img width="1009" alt="FlappyBirdDumbRewardScoreChart" src="https://github.com/iGeronimo/Advanced-Tools/assets/65030717/6749ac1b-ba60-4aab-8309-033103eaafbf">
+
+Just as in the T-Rex runner, the score and reward score will be pretty smilar. Unlike the T-Rex runner, the agent for flappy bird is struggling to keep producing highscores. It is getting better on average but still has a frequent amount of first pipe deaths. This is something that I will attempt to improve in the next attempts.
+
 ### Snake game
 The snake agent has several other obsvervations that it keeps track of. It is aware of the position of the food in its environment, it's own position, what direction it is heading towards, what it's own body length is, what time it last moved and how long it takes for a new move to happen. With snake being game in which you need to keep track of more factors, it will require more variables to keep track of to ensure the agent can create a better image of what is going on during it's training. It also uses a 3dSensor to see in 360 degrees around itself and be aware of it's own body parts in its close proximity.
 
-//Image
+<img width="400" alt="SnakeAgent" src="https://github.com/iGeronimo/Advanced-Tools/assets/65030717/bc9c903a-7da7-4b96-8ce8-d4cc0acfd36b">
 
 The snake agent is rewarded for getting the food and will be penalized the same negative amount for hitting the wall or it's own body.
 This reward will be 1000 and the penalty is -1000.
 
 These are the results of the run:
 
+<img width="1010" alt="SnakeDumbScoreChart" src="https://github.com/iGeronimo/Advanced-Tools/assets/65030717/af8f2179-5588-43a3-8621-895b32ca98ac">
+<img width="1009" alt="SnakeDumbRewardScore" src="https://github.com/iGeronimo/Advanced-Tools/assets/65030717/45b27ecd-cf5d-481d-b11d-0f756fea40bb">
+
+Well... yeah.
+This is about the 3rd time that I ran the program throughout the testing fases and I've gotten this result twice now. On the 2nd attempt it did teach itself that more points are to be made by moving to the food. On some attempts however all it could teach itself is that the walls are BAD. Therefore it came to the conclusion that if you don't touch the wall it is the best possible option. It will need another penalty or reward to make sure that it actually moves towards the food and isn't content with just staying in the middle of the board.
+
+# Analysis 2
+Now to improve the highscore or learning time we will need to apply some general forms of strategy and implement it through the reward score. The strategies will be different for each agent as the games require their own strategies but flappy bird and snake share a "strategy" which I will get into later.
+
+### T-Rex runner
+The first strategy I found for the T-rex runner has to do with how the agent can deal with the oncoming obstacles. For low you MUST jump, but for the other two options you can get away with being permanently crouched. Knowing this I introduced a new reward to the agent for being on the ground. With this is expect to speed up the learning progress but not necessarily the highscore it can get at it's peak. It can still be higher because of it being trained faster resulting in having more time to reach highscores.
+
+These are the results of the run:
+
+<img width="869" alt="DinoAgentScoreChart" src="https://github.com/iGeronimo/Advanced-Tools/assets/65030717/30feed73-8b03-4c8a-a8ec-26ee73655c60">
+<img width="866" alt="DinoAgentRewardScoreChart" src="https://github.com/iGeronimo/Advanced-Tools/assets/65030717/cb569486-7fdb-446f-b4ba-f11a3330ff0e">
+
+As you can see, with this newly added reward the agent managed to get to a score of 500 before 300 seconds whilst the previous agent without the reward for staying on the floor needed about 600 seconds to reach this score. I'd also like to note that the huge gap in the scores was caused by all agents being too good at the game and not losing for the entire duration. I, to still show the data, noted the highscores they got to at the end of the run. The last data at 14000 seconds is therefore not because of the agent failing but because of the duration of training running out.
+
+### Flappy bird
+To get to what I mentioned in the introduction of analysis 2, there is something that can be considered a strategy in both Flappy bird and snake. This strategy is... staying alive. Yes it might sound incredibly obvious but by rewarding the agent in flappy bird for every frame that it stays alive it will learn faster that not instantly hitting anything will result in higher reward scores. This should in theory lead it to the behavior of not hitting the roof and floor faster and will result in the agent finding it's way to the first pipes faster as well. 
+
+These are the results of the run:
+
+<img width="912" alt="FlappyBirdScoreChart" src="https://github.com/iGeronimo/Advanced-Tools/assets/65030717/a2ed1d37-53f2-4eac-be03-0e1819adb7a1">
+<img width="913" alt="FlappyBirdRewardScoreChart" src="https://github.com/iGeronimo/Advanced-Tools/assets/65030717/5876f21b-b585-4d92-9254-3b182536993a">
+
+### Snake
+For the second round of the snake game I added a penalty of -1 for every move it made. This achieves two behaviors that are good for the snake. First, it will make it that it can't just stay in the middle anymore and avoid dying. Second, to get the highest reward score it will try to minimize the amount of moves it takes to get to the next piece of food.
+
+These are the results of the run:
+
+<img width="1010" alt="SnakeScoreChart" src="https://github.com/iGeronimo/Advanced-Tools/assets/65030717/ec1e5265-6641-42d7-b33f-6078781f6126">
+<img width="1007" alt="SnakeRewardScoreChart" src="https://github.com/iGeronimo/Advanced-Tools/assets/65030717/e505b3a1-5df3-4b8b-880d-0704e0ae63f1">
+
+As you can see there was actual progress made this time but it seems to be hitting a plateau at the start of the 60's. This, I assume, has to do with a lack of information about all of his body parts. With how you can add observations to the script it is difficult to add information about all of the body parts. I will attempt to make a solution for this in the 3rd analysis. Also just as with the flappy bird, there seem to be still a huge amount of agents that never get a point or die very early on. For the last generation I will try to find another solution for this.
 
 # Sources
 * Bascoul. (2019, Feb 1 (last update)). Ml-Agents/docs/Training-ML-Agents.md at master · bascoul/Ml-Agents. GitHub. https://github.com/bascoul/Ml-Agents/blob/master/docs/Training-ML-Agents.md
